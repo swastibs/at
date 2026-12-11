@@ -1,11 +1,13 @@
 import { createServer } from "http";
-import { NODE_ENV, PORT } from "./src/shared/config/envConfig.js";
+import { NODE_ENV, PORT } from "./src/common/config/envConfig.js";
 import chalk from "chalk";
 import app from "./src/app.js";
-import connectDB from "./src/shared/config/db.js";
+import connectDB from "./src/common/config/db.js";
+import { verifyEmailTransport } from "./src/common/utils/email.js";
 
 function main() {
   connectDB();
+  void verifyEmailTransport();
   const server = createServer(app);
 
   server.listen(PORT, () => {

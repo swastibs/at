@@ -1,4 +1,4 @@
-class ApiRespose {
+class ApiResponse {
   static send(res, statusCode, message, data = null) {
     res.status(statusCode).json({
       success: statusCode >= 200 && statusCode < 300,
@@ -8,4 +8,4 @@ class ApiRespose {
   }
 }
 
-export default ApiRespose;
+export default ApiResponse;
